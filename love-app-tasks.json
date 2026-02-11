@@ -1,0 +1,565 @@
+{
+  "project_name": "Love App para Dai - San Valentín 2026",
+  "description": "Aplicación web romántica con React para regalo de San Valentín. Sistema completo de notas, momentos, recordatorios y frases de amor.",
+  
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Configurar proyecto React con Vite",
+      "description": "Crear proyecto base con Vite + React, instalar dependencias necesarias",
+      "dependencies": [
+        "react",
+        "react-dom",
+        "lucide-react",
+        "date-fns"
+      ],
+      "files_to_create": [
+        "package.json",
+        "vite.config.js",
+        "index.html"
+      ],
+      "priority": "high",
+      "estimated_time": "5 min"
+    },
+    {
+      "id": 2,
+      "title": "Crear componente LockScreen (Pantalla de Desbloqueo)",
+      "description": "Componente con contraseña 03092024, animaciones de corazones flotantes, sin gradientes (solo colores sólidos y degradados suaves)",
+      "files_to_create": [
+        "src/components/LockScreen.jsx"
+      ],
+      "features": [
+        "Input de contraseña",
+        "Validación con fecha 03092024",
+        "Animación de corazones flotantes en background",
+        "Mensaje de error si la contraseña es incorrecta",
+        "Diseño romántico sin gradientes (usar colores sólidos: rosa, rojo, blanco)"
+      ],
+      "priority": "high",
+      "estimated_time": "15 min"
+    },
+    {
+      "id": 3,
+      "title": "Crear sistema de almacenamiento en localStorage",
+      "description": "Hook personalizado para manejar todo el almacenamiento en JSON en localStorage",
+      "files_to_create": [
+        "src/hooks/useLocalStorage.js",
+        "src/utils/storage.js"
+      ],
+      "features": [
+        "Hook useLocalStorage para manejar estado y persistencia",
+        "Estructura de datos JSON completa",
+        "Funciones helper para CRUD de notas, momentos, recordatorios",
+        "Validación de datos",
+        "Backup/export de datos a JSON"
+      ],
+      "data_structure": {
+        "notes": [
+          {
+            "id": "uuid",
+            "title": "string",
+            "content": "string",
+            "date": "ISO string",
+            "color": "string (pink, red, rose)"
+          }
+        ],
+        "moments": [
+          {
+            "id": "uuid",
+            "title": "string",
+            "description": "string",
+            "date": "ISO string",
+            "category": "string (first_date, anniversary, special)"
+          }
+        ],
+        "reminders": [
+          {
+            "id": "uuid",
+            "title": "string",
+            "date": "ISO string",
+            "description": "string",
+            "notified": "boolean"
+          }
+        ],
+        "settings": {
+          "relationshipStartDate": "2024-03-09",
+          "partnerName": "Dai",
+          "theme": "romantic"
+        }
+      },
+      "priority": "high",
+      "estimated_time": "20 min"
+    },
+    {
+      "id": 4,
+      "title": "Integrar API de frases de amor",
+      "description": "Componente que consume API para mostrar frases románticas que se actualizan automáticamente",
+      "files_to_create": [
+        "src/components/LoveQuote.jsx",
+        "src/services/loveQuoteService.js"
+      ],
+      "api_options": [
+        {
+          "name": "API Ninjas - Love Quotes",
+          "url": "https://api.api-ninjas.com/v1/quotes?category=love",
+          "requires_key": true,
+          "note": "Requiere API key gratuita"
+        },
+        {
+          "name": "Quotable",
+          "url": "https://api.quotable.io/random?tags=love",
+          "requires_key": false,
+          "note": "Gratis, sin API key (inglés)"
+        },
+        {
+          "name": "Fallback local",
+          "description": "Array de frases en español predefinidas si las APIs fallan"
+        }
+      ],
+      "features": [
+        "Fetch de frase al cargar",
+        "Auto-refresh cada 30-60 segundos",
+        "Fallback a frases locales en español",
+        "Loading state",
+        "Animación suave al cambiar frase"
+      ],
+      "local_quotes": [
+        "En cada latido de mi corazón, susurro tu nombre",
+        "Eres la razón por la que creo en el amor verdadero",
+        "Contigo, cada momento se convierte en un recuerdo eterno",
+        "Tu sonrisa es mi lugar favorito en todo el mundo",
+        "Amarte es la mejor decisión que he tomado en mi vida",
+        "Cada día a tu lado es un regalo que atesoro",
+        "Eres mi persona favorita en todo el universo",
+        "Tu amor es la melodía más hermosa de mi vida"
+      ],
+      "priority": "medium",
+      "estimated_time": "15 min"
+    },
+    {
+      "id": 5,
+      "title": "Crear componente DaysCounter (Contador de días juntos)",
+      "description": "Contador automático desde el 9 de marzo 2024",
+      "files_to_create": [
+        "src/components/DaysCounter.jsx"
+      ],
+      "features": [
+        "Calcular días desde 2024-03-09",
+        "Actualización automática cada minuto",
+        "Mostrar número grande y destacado",
+        "Texto romántico complementario",
+        "Animación sutil al cargar"
+      ],
+      "priority": "high",
+      "estimated_time": "10 min"
+    },
+    {
+      "id": 6,
+      "title": "Crear sección Notas de Amor",
+      "description": "Sistema completo para escribir, editar, eliminar y visualizar notas románticas",
+      "files_to_create": [
+        "src/components/NotesSection.jsx",
+        "src/components/NoteCard.jsx",
+        "src/components/NoteForm.jsx"
+      ],
+      "features": [
+        "Lista de todas las notas",
+        "Formulario para crear nota (título, contenido, color)",
+        "Editar notas existentes",
+        "Eliminar notas con confirmación",
+        "Colores predefinidos (rosa, rojo, rosa claro)",
+        "Vista de tarjetas estilo post-it romántico",
+        "Búsqueda/filtro de notas",
+        "Ordenar por fecha"
+      ],
+      "priority": "high",
+      "estimated_time": "30 min"
+    },
+    {
+      "id": 7,
+      "title": "Crear sección Nuestros Momentos (Timeline)",
+      "description": "Timeline visual de momentos importantes con fecha y descripción",
+      "files_to_create": [
+        "src/components/MomentsSection.jsx",
+        "src/components/MomentCard.jsx",
+        "src/components/MomentForm.jsx",
+        "src/components/Timeline.jsx"
+      ],
+      "features": [
+        "Timeline vertical con línea conectora",
+        "Tarjetas de momentos ordenadas por fecha",
+        "Formulario para agregar momento (título, fecha, descripción, categoría)",
+        "Categorías: Primera cita, Aniversario, Momento especial, Viaje, etc",
+        "Editar y eliminar momentos",
+        "Iconos diferentes según categoría",
+        "Vista cronológica (más reciente primero o viceversa)"
+      ],
+      "priority": "high",
+      "estimated_time": "35 min"
+    },
+    {
+      "id": 8,
+      "title": "Crear sección Recordatorios",
+      "description": "Sistema de recordatorios para fechas importantes",
+      "files_to_create": [
+        "src/components/RemindersSection.jsx",
+        "src/components/ReminderCard.jsx",
+        "src/components/ReminderForm.jsx"
+      ],
+      "features": [
+        "Lista de recordatorios ordenados por fecha",
+        "Formulario para crear recordatorio (título, fecha, descripción)",
+        "Indicador visual de recordatorios próximos (menos de 7 días)",
+        "Marcar como notificado/completado",
+        "Eliminar recordatorios",
+        "Vista de calendario simple",
+        "Destacar recordatorios del mes actual"
+      ],
+      "priority": "medium",
+      "estimated_time": "25 min"
+    },
+    {
+      "id": 9,
+      "title": "Crear sección Coming Soon - Tablero de Sueños",
+      "description": "Pantalla bloqueada que se desbloquea el 9 de marzo 2026",
+      "files_to_create": [
+        "src/components/DreamBoardComingSoon.jsx"
+      ],
+      "features": [
+        "Verificar si la fecha actual es >= 2026-03-09",
+        "Si no, mostrar pantalla de 'Próximamente'",
+        "Countdown hasta el 9 de marzo",
+        "Mensaje romántico sobre 2 años de aniversario",
+        "Animación especial",
+        "Si ya pasó la fecha, mostrar componente DreamBoard (básico por ahora)"
+      ],
+      "priority": "low",
+      "estimated_time": "15 min"
+    },
+    {
+      "id": 10,
+      "title": "Crear Layout y navegación principal",
+      "description": "Header, navegación entre secciones, menú responsive",
+      "files_to_create": [
+        "src/components/Header.jsx",
+        "src/components/Navigation.jsx",
+        "src/components/Layout.jsx"
+      ],
+      "features": [
+        "Header fijo con título romántico",
+        "Navegación con iconos (Inicio, Notas, Momentos, Recordatorios)",
+        "Menú hamburguesa para móvil",
+        "Footer con mensaje de amor",
+        "Sistema de rutas/secciones sin react-router (usar estado)",
+        "Animaciones de transición entre secciones"
+      ],
+      "priority": "high",
+      "estimated_time": "20 min"
+    },
+    {
+      "id": 11,
+      "title": "Crear página de inicio (Home)",
+      "description": "Dashboard principal con resumen de todo",
+      "files_to_create": [
+        "src/components/HomePage.jsx",
+        "src/components/QuickStats.jsx"
+      ],
+      "features": [
+        "Saludo personalizado ('¡Hola Mi Amor!' o '¡Hola Dai!')",
+        "LoveQuote del día",
+        "DaysCounter destacado",
+        "Últimas 3 notas",
+        "Próximos 2 recordatorios",
+        "Último momento agregado",
+        "Tablero de Sueños (Coming Soon)",
+        "Accesos rápidos a cada sección"
+      ],
+      "priority": "high",
+      "estimated_time": "25 min"
+    },
+    {
+      "id": 12,
+      "title": "Crear estilos globales y tema romántico",
+      "description": "CSS/Tailwind con paleta de colores romántica SIN gradientes",
+      "files_to_create": [
+        "src/index.css",
+        "tailwind.config.js"
+      ],
+      "color_palette": {
+        "primary": {
+          "pink": {
+            "50": "#fdf2f8",
+            "100": "#fce7f3",
+            "200": "#fbcfe8",
+            "300": "#f9a8d4",
+            "400": "#f472b6",
+            "500": "#ec4899",
+            "600": "#db2777"
+          },
+          "red": {
+            "50": "#fef2f2",
+            "100": "#fee2e2",
+            "200": "#fecaca",
+            "300": "#fca5a5",
+            "400": "#f87171",
+            "500": "#ef4444",
+            "600": "#dc2626"
+          },
+          "rose": {
+            "50": "#fff1f2",
+            "100": "#ffe4e6",
+            "200": "#fecdd3",
+            "300": "#fda4af",
+            "400": "#fb7185",
+            "500": "#f43f5e"
+          }
+        },
+        "neutral": {
+          "white": "#ffffff",
+          "gray": {
+            "50": "#fafafa",
+            "100": "#f5f5f5",
+            "200": "#e5e5e5",
+            "500": "#737373",
+            "700": "#404040"
+          }
+        },
+        "accent": {
+          "gold": "#fbbf24"
+        }
+      },
+      "design_rules": [
+        "NO usar gradientes (background-gradient)",
+        "Usar colores sólidos con transiciones suaves",
+        "Bordes románticos (border-2, border-pink-200)",
+        "Sombras suaves (shadow-lg, shadow-xl)",
+        "Esquinas redondeadas (rounded-2xl, rounded-3xl)",
+        "Backdrop blur para efecto cristal (backdrop-blur-sm)",
+        "Espaciado generoso",
+        "Tipografía elegante"
+      ],
+      "fonts": [
+        "font-family: 'Poppins', sans-serif (títulos)",
+        "font-family: 'Inter', sans-serif (texto general)"
+      ],
+      "priority": "high",
+      "estimated_time": "20 min"
+    },
+    {
+      "id": 13,
+      "title": "Agregar animaciones románticas",
+      "description": "Animaciones sutiles para mejorar la experiencia",
+      "files_to_create": [
+        "src/utils/animations.css"
+      ],
+      "animations": [
+        "Corazones flotantes (float-hearts)",
+        "Fade in/out para transiciones",
+        "Hover effects en botones y cards",
+        "Pulse sutil en elementos importantes",
+        "Shake para errores",
+        "Slide in para modales",
+        "Sparkle effect ocasional"
+      ],
+      "priority": "medium",
+      "estimated_time": "15 min"
+    },
+    {
+      "id": 14,
+      "title": "Crear sistema de exportación de datos",
+      "description": "Botón para descargar todo en JSON como backup",
+      "files_to_create": [
+        "src/components/ExportButton.jsx",
+        "src/utils/exportData.js"
+      ],
+      "features": [
+        "Botón en configuración/footer",
+        "Generar JSON con todos los datos",
+        "Descargar archivo love-data-backup-[fecha].json",
+        "Opción de importar datos desde JSON",
+        "Confirmación antes de importar (sobreescribir datos)"
+      ],
+      "priority": "low",
+      "estimated_time": "10 min"
+    },
+    {
+      "id": 15,
+      "title": "Hacer la app completamente responsive",
+      "description": "Optimizar para móvil, tablet y desktop",
+      "files_to_modify": [
+        "Todos los componentes"
+      ],
+      "breakpoints": {
+        "mobile": "< 640px",
+        "tablet": "640px - 1024px",
+        "desktop": "> 1024px"
+      },
+      "features": [
+        "Grid responsive (1 columna móvil, 2-3 columnas desktop)",
+        "Menú hamburguesa en móvil",
+        "Tamaños de texto adaptables",
+        "Padding y margins responsive",
+        "Cards apilables en móvil",
+        "Touch-friendly buttons (min 44px)",
+        "Probar en diferentes dispositivos"
+      ],
+      "priority": "high",
+      "estimated_time": "25 min"
+    },
+    {
+      "id": 16,
+      "title": "Agregar Easter Eggs románticos",
+      "description": "Sorpresas escondidas para hacer la app más especial",
+      "files_to_create": [
+        "src/utils/easterEggs.js"
+      ],
+      "easter_eggs": [
+        "Confetti de corazones al crear una nota",
+        "Mensaje especial si accede exactamente el 14 de febrero",
+        "Sonido romántico suave al desbloquear (opcional)",
+        "Frase especial cada 100 días juntos",
+        "Animación especial los días 9 de cada mes",
+        "Contador secreto de veces que ha entrado a la app"
+      ],
+      "priority": "low",
+      "estimated_time": "20 min"
+    },
+    {
+      "id": 17,
+      "title": "Optimización y testing final",
+      "description": "Revisar rendimiento, bugs, y pulir detalles",
+      "tasks": [
+        "Probar en Chrome, Firefox, Safari",
+        "Verificar localStorage funciona correctamente",
+        "Testear formularios (validaciones)",
+        "Revisar responsive en todos los tamaños",
+        "Optimizar imágenes si las hay",
+        "Minificar código para producción",
+        "Verificar que no hay console.logs",
+        "Probar flujo completo de usuario"
+      ],
+      "priority": "high",
+      "estimated_time": "30 min"
+    },
+    {
+      "id": 18,
+      "title": "Preparar para deployment",
+      "description": "Build de producción y preparar para hosting",
+      "files_to_create": [
+        "README.md",
+        ".gitignore"
+      ],
+      "tasks": [
+        "npm run build",
+        "Probar build local",
+        "Crear README con instrucciones",
+        "Preparar para Vercel/Netlify (si aplica)",
+        "Verificar que funciona sin backend",
+        "Documentar cómo usar la app"
+      ],
+      "deployment_options": [
+        "Vercel (recomendado - gratis)",
+        "Netlify (gratis)",
+        "GitHub Pages",
+        "Enviar carpeta dist directamente"
+      ],
+      "priority": "medium",
+      "estimated_time": "15 min"
+    }
+  ],
+
+  "total_estimated_time": "6-7 horas",
+  
+  "tech_stack": {
+    "framework": "React 18",
+    "build_tool": "Vite",
+    "styling": "Tailwind CSS",
+    "icons": "Lucide React",
+    "storage": "localStorage (JSON)",
+    "date_handling": "date-fns",
+    "api": "Fetch API (para frases de amor)"
+  },
+
+  "file_structure": {
+    "love-app/": {
+      "public/": {
+        "description": "Assets estáticos"
+      },
+      "src/": {
+        "components/": {
+          "LockScreen.jsx": "Pantalla de desbloqueo",
+          "Header.jsx": "Cabecera",
+          "Navigation.jsx": "Navegación",
+          "Layout.jsx": "Layout principal",
+          "HomePage.jsx": "Página de inicio",
+          "LoveQuote.jsx": "Frase de amor",
+          "DaysCounter.jsx": "Contador de días",
+          "NotesSection.jsx": "Sección de notas",
+          "NoteCard.jsx": "Tarjeta de nota individual",
+          "NoteForm.jsx": "Formulario de nota",
+          "MomentsSection.jsx": "Sección de momentos",
+          "MomentCard.jsx": "Tarjeta de momento",
+          "MomentForm.jsx": "Formulario de momento",
+          "Timeline.jsx": "Línea de tiempo",
+          "RemindersSection.jsx": "Sección de recordatorios",
+          "ReminderCard.jsx": "Tarjeta de recordatorio",
+          "ReminderForm.jsx": "Formulario de recordatorio",
+          "DreamBoardComingSoon.jsx": "Coming soon tablero de sueños",
+          "ExportButton.jsx": "Botón de exportación"
+        },
+        "hooks/": {
+          "useLocalStorage.js": "Hook para localStorage"
+        },
+        "services/": {
+          "loveQuoteService.js": "Servicio de API de frases"
+        },
+        "utils/": {
+          "storage.js": "Utilidades de almacenamiento",
+          "animations.css": "Animaciones CSS",
+          "easterEggs.js": "Easter eggs",
+          "exportData.js": "Exportar datos"
+        },
+        "App.jsx": "Componente principal",
+        "main.jsx": "Entry point",
+        "index.css": "Estilos globales"
+      },
+      "package.json": "Dependencias",
+      "vite.config.js": "Configuración Vite",
+      "tailwind.config.js": "Configuración Tailwind",
+      "index.html": "HTML base"
+    }
+  },
+
+  "notes": [
+    "NO usar gradientes en ningún lugar (solo colores sólidos)",
+    "Usar backdrop-blur y transparencias para efectos modernos",
+    "Priorizar la experiencia móvil",
+    "Todo debe guardarse en localStorage como JSON",
+    "API de frases debe tener fallback a frases locales en español",
+    "Tablero de Sueños se desbloquea el 9 de marzo 2026",
+    "Contraseña de entrada: 03092024",
+    "Fecha de inicio de relación: 9 de marzo 2024",
+    "Nombre de la novia: Dai / Mi Amor"
+  ],
+
+  "priority_order": [
+    "Setup proyecto (Task 1)",
+    "Sistema de almacenamiento (Task 3)",
+    "LockScreen (Task 2)",
+    "Estilos globales (Task 12)",
+    "Layout y navegación (Task 10)",
+    "Home page (Task 11)",
+    "DaysCounter (Task 5)",
+    "LoveQuote con API (Task 4)",
+    "Notas de Amor (Task 6)",
+    "Nuestros Momentos (Task 7)",
+    "Recordatorios (Task 8)",
+    "Coming Soon Tablero (Task 9)",
+    "Responsive (Task 15)",
+    "Animaciones (Task 13)",
+    "Easter Eggs (Task 16)",
+    "Exportación (Task 14)",
+    "Testing (Task 17)",
+    "Deployment (Task 18)"
+  ]
+}

@@ -1,0 +1,18 @@
+RewriteEngine On
+
+# Direct access to api.php
+RewriteRule ^api\.php$ - [L]
+
+# Don't rewrite data directory
+RewriteRule ^data/ - [L]
+
+# Serve assets from dist
+RewriteRule ^assets/(.*)$ dist/assets/$1 [L]
+
+# Root and index.html -> serve built SPA
+RewriteRule ^(index\.html)?$ dist/index.html [L]
+
+# Fallback for SPA routes (non-existing files)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ dist/index.html [L]
