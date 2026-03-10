@@ -9,6 +9,7 @@ const defaultData = {
   notes: [],
   moments: [],
   reminders: [],
+  dreams: [],
   settings: {
     relationshipStartDate: '2024-03-09',
     partnerName: 'Dai',
@@ -73,7 +74,7 @@ export default async function handler(req, res) {
     if (req.method === 'POST') {
       const newData = req.body;
 
-      if (!newData || (!newData.notes && !newData.moments && !newData.reminders)) {
+      if (!newData || (!newData.notes && !newData.moments && !newData.reminders && !newData.dreams)) {
         return res.status(400).json({ error: 'Datos inválidos' });
       }
 
@@ -82,6 +83,7 @@ export default async function handler(req, res) {
         notes: newData.notes || [],
         moments: newData.moments || [],
         reminders: newData.reminders || [],
+        dreams: newData.dreams || [],
         settings: { ...defaultData.settings, ...(newData.settings || {}) }
       };
 

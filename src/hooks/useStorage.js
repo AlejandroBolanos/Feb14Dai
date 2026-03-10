@@ -6,6 +6,7 @@ const defaultData = {
   notes: [],
   moments: [],
   reminders: [],
+  dreams: [],
   settings: {
     relationshipStartDate: '2024-03-09',
     partnerName: 'Dai',
@@ -182,6 +183,40 @@ export function useStorage() {
     });
   }, [saveData]);
 
+  // DREAMS
+  const addDream = useCallback((dream) => {
+    setData(prev => {
+      const newData = {
+        ...prev,
+        dreams: [{ ...dream, id: generateId(), date: new Date().toISOString(), status: 'soñando' }, ...prev.dreams]
+      };
+      saveData(newData);
+      return newData;
+    });
+  }, [saveData]);
+
+  const updateDream = useCallback((id, updates) => {
+    setData(prev => {
+      const newData = {
+        ...prev,
+        dreams: prev.dreams.map(d => d.id === id ? { ...d, ...updates } : d)
+      };
+      saveData(newData);
+      return newData;
+    });
+  }, [saveData]);
+
+  const deleteDream = useCallback((id) => {
+    setData(prev => {
+      const newData = {
+        ...prev,
+        dreams: prev.dreams.filter(d => d.id !== id)
+      };
+      saveData(newData);
+      return newData;
+    });
+  }, [saveData]);
+
   // IMPORT / EXPORT
   const exportAllData = useCallback(() => {
     return data;
@@ -209,6 +244,10 @@ export function useStorage() {
     addReminder,
     updateReminder,
     deleteReminder,
+    // Dreams
+    addDream,
+    updateDream,
+    deleteDream,
     // Import/Export
     exportAllData,
     importData,

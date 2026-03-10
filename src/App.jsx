@@ -21,6 +21,7 @@ export default function App() {
     addNote, updateNote, deleteNote,
     addMoment, updateMoment, deleteMoment,
     addReminder, updateReminder, deleteReminder,
+    addDream, updateDream, deleteDream,
     exportAllData, importData
   } = useStorage();
 
@@ -72,10 +73,12 @@ export default function App() {
         );
       case 'dreams':
         return (
-          <div className="space-y-6">
-            <DreamBoardComingSoon />
-            <ExportButton data={exportAllData()} onImport={importData} />
-          </div>
+          <DreamBoardComingSoon
+            dreams={data.dreams}
+            onAdd={addDream}
+            onUpdate={updateDream}
+            onDelete={deleteDream}
+          />
         );
       default:
         return <HomePage data={data} onNavigate={setCurrentPage} />;
